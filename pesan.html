@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesan Layanan Jasa, Beresin.id Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="./css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="py-4 py-md-5">
+    <div class="container">
+      <div class="br-focused-booking">
+        <div class="mb-4">
+          <a href="./layanan/index.html" class="text-decoration-none fw-semibold small" style="color: var(--br-primary);">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Kembali ke Katalog Jasa
+          </a>
+          <h1 class="h3 fw-bold mt-2 mb-1">Buat Pesanan Jasa</h1>
+          <p class="text-secondary small mb-0">Isi detail keluhan dan alamat di Semarang. Alur pembayaran berikut hanya simulasi.</p>
+        </div>
+
+        <div id="auth-warning-banner" class="alert alert-warning d-none align-items-center justify-content-between gap-3 mb-4">
+          <div class="small">
+            <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+            <span id="auth-warning-text">Silakan masuk sebagai Pelanggan terlebih dahulu untuk melanjutkan pemesanan.</span>
+          </div>
+          <a id="auth-warning-link" href="./login.html" class="btn btn-sm btn-dark text-nowrap">Masuk / Daftar</a>
+        </div>
+
+        <div class="br-card p-4">
+          <form id="booking-form" novalidate>
+            <div class="mb-3">
+              <label for="layanan-select" class="form-label small fw-semibold text-dark">Pilih Layanan Jasa</label>
+              <select id="layanan-select" class="form-select" required>
+                <option value="">Memuat daftar layanan...</option>
+              </select>
+              <div id="layanan-desc-help" class="form-text"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="deskripsi-masalah" class="form-label small fw-semibold text-dark">Deskripsi Keluhan / Kerusakan</label>
+              <textarea
+                id="deskripsi-masalah"
+                class="form-control"
+                rows="3"
+                placeholder="Contoh: AC kamar utama kurang dingin dan menetes air sejak kemarin."
+                required
+              ></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="alamat-lengkap" class="form-label small fw-semibold text-dark">Alamat Lengkap (Kota Semarang)</label>
+              <textarea
+                id="alamat-lengkap"
+                class="form-control"
+                rows="2"
+                placeholder="Contoh: Jl. Pandanaran No. 45, Mugassari, Semarang Selatan"
+                required
+              ></textarea>
+            </div>
+
+            <!-- GPS Location -->
+            <div class="br-surface-subtle p-3 mb-3">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <div>
+                  <div class="fw-semibold small text-dark"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Titik Koordinat GPS</div>
+                  <div class="text-secondary" style="font-size: 0.78rem;">Membantu mitra menemukan alamat Anda dengan akurat.</div>
+                </div>
+                <button type="button" id="btn-gps" class="btn btn-br-outline btn-sm">
+                  <i class="bi bi-crosshair me-1" aria-hidden="true"></i>Ambil Lokasi GPS Saat Ini
+                </button>
+              </div>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <label for="latitudo" class="form-label small text-secondary mb-1">Latitudo</label>
+                  <input type="number" step="any" id="latitudo" class="form-control form-control-sm br-tabular" value="-6.9932" required />
+                </div>
+                <div class="col-sm-6">
+                  <label for="longitudo" class="form-label small text-secondary mb-1">Longitudo</label>
+                  <input type="number" step="any" id="longitudo" class="form-control form-control-sm br-tabular" value="110.4203" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="waktu-dijadwalkan" class="form-label small fw-semibold text-dark">Jadwal Kedatangan Mitra</label>
+                <input type="datetime-local" id="waktu-dijadwalkan" class="form-control br-tabular" required />
+              </div>
+              <div class="col-md-6">
+                <label for="foto-kerusakan" class="form-label small fw-semibold text-dark">Foto Kerusakan (Opsional)</label>
+                <input type="file" id="foto-kerusakan" class="form-control" accept="image/*" />
+              </div>
+            </div>
+
+            <!-- Struk Ringkasan Biaya -->
+            <div class="br-receipt-box mb-3">
+              <div class="d-flex justify-content-between align-items-start pb-2 mb-2 border-bottom">
+                <div>
+                  <div class="text-secondary" style="font-size: 0.75rem;">Layanan Dipilih</div>
+                  <div id="summary-layanan-nama" class="fw-semibold text-dark small">-</div>
+                </div>
+                <span id="summary-kategori" class="br-badge br-badge-neutral">-</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-secondary">Biaya Pemeriksaan Awal</span>
+                <span id="summary-biaya-awal" class="fw-medium text-dark br-tabular">Rp 0</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="text-secondary">Biaya Platform Beresin.id</span>
+                <span id="summary-biaya-platform" class="fw-medium text-dark br-tabular">Rp 2.000</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="fw-bold text-dark small">Total Simulasi Pembayaran</span>
+                <span id="summary-total" class="fs-5 fw-bold br-tabular" style="color: var(--br-primary);">Rp 2.000</span>
+              </div>
+              <div class="text-secondary mt-2" style="font-size: 0.78rem;">
+                <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Tidak ada dana nyata yang ditransfer atau ditahan.
+              </div>
+            </div>
+
+            <button type="submit" id="btn-open-payment" class="btn btn-br-primary w-100 py-2">
+              <i class="bi bi-receipt me-2" aria-hidden="true"></i>Lanjut ke Simulasi Pembayaran
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Simulasi Pembayaran -->
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border rounded-3">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 id="paymentModalLabel" class="modal-title fw-bold mb-0">Konfirmasi Simulasi Pembayaran</h5>
+            <small class="text-secondary">Tidak ada payment gateway atau transfer dana nyata.</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+            <div>
+              <div class="small text-secondary">Kode Pesanan</div>
+              <div id="modal-kode-pesanan" class="fw-bold font-monospace br-tabular text-dark">ORD-XXXX</div>
+            </div>
+            <div class="text-end">
+              <div class="small text-secondary">Total Simulasi</div>
+              <div id="modal-total-bayar" class="fs-4 fw-bold br-tabular" style="color: var(--br-primary);">Rp 52.000</div>
+            </div>
+          </div>
+
+          <div class="br-surface-subtle text-center p-3 mb-3">
+            <div class="fw-semibold text-dark">Pembayaran nyata belum tersedia</div>
+            <div class="small text-secondary mt-1">Tidak ada kode QR atau nomor rekening yang perlu dipindai.</div>
+          </div>
+
+          <p class="small text-secondary mb-0">
+            Setelah dikonfirmasi, pesanan simulasi dicatat dengan status <strong>Menunggu Mitra</strong>.
+          </p>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-br-outline" data-bs-dismiss="modal">Batal</button>
+          <button type="button" id="btn-confirm-payment" class="btn btn-br-primary px-4">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>Simulasi Konfirmasi Pembayaran
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="br-footer py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+      <div>
+        <strong class="text-dark">Beresin<span class="br-brand-accent">.id</span></strong>
+        <span class="ms-2">Kota Semarang</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="./index.html">Beranda</a>
+        <a href="./layanan/index.html">Katalog Jasa</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./db/component/navbar.js"></script>
+  <script type="module" src="./js/pesan.js"></script>
+</body>
+</html>

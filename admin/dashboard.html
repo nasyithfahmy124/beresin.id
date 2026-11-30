@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin, Beresin.id Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="py-4 py-md-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <span class="br-badge br-badge-neutral mb-2">Panel Administrator</span>
+          <h1 class="h3 fw-bold mb-1">Monitoring Operasional &amp; Verifikasi</h1>
+          <p class="text-secondary small mb-0">Ringkasan pesanan, verifikasi KTP mitra, dan status simulasi transaksi.</p>
+        </div>
+        <button id="btn-refresh-admin" class="btn btn-sm btn-br-outline px-3">
+          <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh Data
+        </button>
+      </div>
+
+      <!-- Bagian 1: 3 Kartu Ringkasan Statistik -->
+      <section class="mb-4">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="br-stat-card">
+              <div class="br-stat-label">Total Pesanan Selesai</div>
+              <div id="stat-pesanan-selesai" class="br-stat-value">0</div>
+              <div class="text-secondary mt-1" style="font-size: 0.78rem;">Transaksi berstatus selesai</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="br-stat-card">
+              <div class="br-stat-label">Total Nilai Pesanan Simulasi</div>
+              <div id="stat-gmv" class="br-stat-value">Rp 0</div>
+              <div class="text-secondary mt-1" style="font-size: 0.78rem;">Nilai pesanan selesai yang tercatat di aplikasi</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="br-stat-card">
+              <div class="br-stat-label">Pendapatan Simulasi Platform</div>
+              <div id="stat-pendapatan-platform" class="br-stat-value" style="color: var(--br-primary);">Rp 0</div>
+              <div class="text-secondary mt-1" style="font-size: 0.78rem;">Biaya platform pesanan selesai yang tercatat di aplikasi</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 2: Tabel Verifikasi KTP Mitra -->
+      <section class="mb-4">
+        <div class="br-card overflow-hidden">
+          <div class="p-4 border-bottom">
+            <h2 class="h5 fw-bold mb-1">Verifikasi KTP Mitra</h2>
+            <p class="text-secondary small mb-0">Periksa NIK dan foto KTP mitra sebelum menyetujui status verifikasi.</p>
+          </div>
+          <div class="table-responsive">
+            <table class="table br-table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Nama Mitra</th>
+                  <th>No. Telepon</th>
+                  <th>NIK KTP</th>
+                  <th>Foto KTP</th>
+                  <th>Status Verifikasi</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-verifikasi-mitra">
+                <tr>
+                  <td colspan="6" class="text-center py-4 text-secondary">Memuat data mitra...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Tabel Monitoring Pesanan & Pencairan Escrow -->
+      <section>
+        <div class="br-card overflow-hidden">
+          <div class="p-4 border-bottom">
+            <h2 class="h5 fw-bold mb-1">Monitoring Pesanan &amp; Status Simulasi</h2>
+            <p class="text-secondary small mb-0">Tindakan di halaman ini memperbarui status pesanan dan saldo aplikasi, bukan memindahkan dana nyata.</p>
+          </div>
+          <div class="table-responsive">
+            <table class="table br-table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Pelanggan</th>
+                  <th>Mitra</th>
+                  <th>Layanan</th>
+                  <th>Total Biaya</th>
+                  <th>Status Pesanan</th>
+                  <th>Status Escrow</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-monitoring-pesanan">
+                <tr>
+                  <td colspan="8" class="text-center py-4 text-secondary">Memuat data pesanan...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Lihat Foto KTP -->
+  <div class="modal fade" id="ktpModal" tabindex="-1" aria-labelledby="ktpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border rounded-3">
+        <div class="modal-header border-bottom">
+          <h5 id="ktpModalLabel" class="modal-title fw-bold">Preview Foto KTP Mitra</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body text-center">
+          <div id="ktp-modal-nama" class="fw-semibold mb-2"></div>
+          <img id="ktp-modal-img" src="" alt="Foto KTP Mitra" class="img-fluid rounded-2 border" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="br-footer py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+      <div>
+        <strong class="text-dark">Beresin<span class="br-brand-accent">.id</span></strong>
+        <span class="ms-2">Dashboard Admin Kota Semarang</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="../index.html">Beranda</a>
+        <a href="../layanan/index.html">Katalog Jasa</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../db/component/navbar.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

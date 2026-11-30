@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beresin.id: Teknisi &amp; Jasa Rumah Tangga Terverifikasi di Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="./css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="br-hero">
+      <div class="container">
+        <div class="br-hero-inner">
+          <div class="br-hero-text">
+            <h1 class="br-hero-title">Panggil Teknisi ke Rumah Anda di Semarang</h1>
+            <p class="br-hero-sub">Tarif pemeriksaan awal dan biaya platform ditampilkan sebelum konfirmasi. Alur pembayaran saat ini hanya simulasi.</p>
+          </div>
+
+          <div class="br-search-box">
+            <div class="br-search-row">
+              <div class="br-search-field">
+                <label for="cari-layanan" class="br-search-label">Jenis Layanan</label>
+                <select id="cari-layanan" class="form-select br-search-select">
+                  <option value="">Pilih jenis kerusakan...</option>
+                  <option value="servis-ac">Servis AC</option>
+                  <option value="kelistrikan">Kelistrikan</option>
+                  <option value="pertukangan">Pertukangan</option>
+                  <option value="kebersihan">Kebersihan</option>
+                  <option value="saluran-air">Saluran Air</option>
+                </select>
+              </div>
+              <div class="br-search-field">
+                <label for="cari-kecamatan" class="br-search-label">Wilayah (segera tersedia)</label>
+                <!-- TODO: enable after services have per-district coverage data. -->
+                <select id="cari-kecamatan" class="form-select br-search-select" aria-describedby="wilayah-help" disabled>
+                  <option value="">Cakupan kecamatan belum tersedia</option>
+                </select>
+                <span id="wilayah-help" class="form-text">Cakupan per kecamatan belum dicatat untuk tiap layanan.</span>
+              </div>
+              <button id="btn-cari" class="btn btn-br-primary br-search-btn" type="button">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <span>Cari</span>
+              </button>
+            </div>
+            <div class="br-search-footer">
+              <span><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Pembayaran saat ini berupa simulasi</span>
+              <span><i class="bi bi-patch-check me-1" aria-hidden="true"></i>Mitra Terverifikasi KTP</span>
+              <span class="br-tabular"><i class="bi bi-receipt me-1" aria-hidden="true"></i>Biaya Platform Rp 2.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Kategori Layanan</h2>
+            <p class="text-secondary small mb-0">Pilih kategori kebutuhan rumah tangga Anda.</p>
+          </div>
+          <a href="./layanan/index.html" class="br-link-more">
+            Lihat semua katalog <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div id="kategori-grid" class="row g-3" aria-live="polite" aria-busy="true">
+          <div class="col-12 py-4 text-secondary small d-flex align-items-center gap-2">
+            <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+            Memuat...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 br-section-alt">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Layanan Populer di Semarang</h2>
+            <p class="text-secondary small mb-0">Harga pemeriksaan tertera di depan. Pesan, teknisi datang ke lokasi.</p>
+          </div>
+          <a href="./layanan/index.html" class="btn btn-sm btn-br-outline px-3">
+            <i class="bi bi-grid me-1" aria-hidden="true"></i>Semua Layanan
+          </a>
+        </div>
+        <div id="layanan-unggulan-grid" class="row g-3" aria-live="polite" aria-busy="true">
+          <div class="col-12 py-4 text-secondary small d-flex align-items-center gap-2">
+            <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+            Mengambil daftar layanan...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="br-cta-strip">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Punya Keahlian Jasa? Bergabung Jadi Mitra Beresin.id</h2>
+            <p class="text-secondary small mb-0">Daftar gratis, verifikasi KTP, dan mulai terima pesanan dari wilayah Semarang.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+            <a href="./pesan.html" class="btn btn-br-primary px-4">
+              <i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Buat Pesanan
+            </a>
+            <a href="./login.html?tab=register" class="btn btn-br-outline px-4">
+              Gabung Mitra
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="br-footer py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+      <div>
+        <strong class="text-dark">Beresin<span class="br-brand-accent">.id</span></strong>
+        <span class="ms-2">Layanan Harian &amp; Pemeliharaan Rumah Tangga, Kota Semarang</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="./layanan/index.html">Katalog Jasa</a>
+        <a href="./pesan.html">Pesan Jasa</a>
+        <a href="./login.html">Masuk / Daftar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./db/component/navbar.js"></script>
+  <script type="module" src="./js/index.js"></script>
+  <script>
+    document.getElementById('btn-cari').addEventListener('click', function () {
+      const layanan = document.getElementById('cari-layanan').value;
+      const params = new URLSearchParams();
+      if (layanan) params.set('kategori', layanan);
+      window.location.href = './layanan/index.html' + (params.toString() ? '?' + params.toString() : '');
+    });
+  </script>
+</body>
+</html>

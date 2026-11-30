@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Layanan Jasa, Beresin.id Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <!-- Header Asimetris 2 Kolom -->
+    <section class="br-hero py-4 py-md-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="br-eyebrow mb-2">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>Katalog Jasa Kota Semarang
+            </span>
+            <h1 class="h2 fw-bold mb-2">Pilih Layanan Sesuai Kebutuhan Rumah Anda</h1>
+            <p class="text-secondary mb-0" style="max-width: 580px;">
+              Tarif pemeriksaan awal tertera sebelum memesan. Biaya platform
+              <strong class="text-dark br-tabular">Rp 2.000</strong> per transaksi. Pembayaran saat ini hanya simulasi dan tidak memindahkan dana nyata.
+            </p>
+          </div>
+          <div class="col-lg-5">
+            <div class="br-surface-subtle p-3">
+              <div class="small fw-semibold text-dark mb-2">Ringkasan Alur Pemesanan</div>
+              <div class="d-flex flex-column gap-1 small text-secondary">
+                <div><span class="fw-semibold text-dark br-tabular">1.</span> Pilih layanan dan jadwal kedatangan</div>
+                <div><span class="fw-semibold text-dark br-tabular">2.</span> Konfirmasi simulasi pembayaran</div>
+                <div><span class="fw-semibold text-dark br-tabular">3.</span> Mitra datang ke lokasi hingga selesai</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4 py-md-5">
+      <div class="container">
+        <!-- Filter & Search -->
+        <div class="br-card p-3 p-md-4 mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-7">
+              <label for="search-layanan" class="form-label small fw-semibold text-dark mb-1">Cari Layanan</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white text-secondary"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input
+                  type="text"
+                  id="search-layanan"
+                  class="form-control"
+                  placeholder="Ketik layanan, misal: Cuci AC, Korsleting, Pipa..."
+                />
+              </div>
+            </div>
+            <div class="col-md-5">
+              <label for="sort-layanan" class="form-label small fw-semibold text-dark mb-1">Urutkan Tarif</label>
+              <select id="sort-layanan" class="form-select">
+                <option value="default">Urutan Default</option>
+                <option value="termurah">Tarif Terendah ke Tertinggi</option>
+                <option value="termahal">Tarif Tertinggi ke Terendah</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-top">
+            <div class="small fw-semibold text-secondary mb-2">Kategori:</div>
+            <div id="kategori-filter-bar" class="d-flex flex-wrap gap-2">
+              <button type="button" class="br-cat-chip active" data-kategori="all">Semua Kategori</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hasil Pencarian -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div id="result-counter" class="text-secondary small fw-medium br-tabular">Memuat layanan...</div>
+        </div>
+
+        <div id="catalog-grid" class="row g-3">
+          <div class="col-12 py-4 text-secondary small">
+            <div class="spinner-border spinner-border-sm text-secondary me-2" role="status"></div>
+            Memuat katalog layanan Beresin.id...
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="br-footer py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+      <div>
+        <strong class="text-dark">Beresin<span class="br-brand-accent">.id</span></strong>
+        <span class="ms-2">Kota Semarang</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="../index.html">Beranda</a>
+        <a href="../pesan.html">Pesan Jasa</a>
+        <a href="../login.html">Masuk / Daftar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../db/component/navbar.js"></script>
+  <script type="module" src="../js/layanan.js"></script>
+</body>
+</html>

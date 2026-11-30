@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk &amp; Daftar Akun, Beresin.id Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="./css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="br-focused-login">
+        <div class="mb-4">
+          <h1 class="h4 fw-bold mb-1">Akun Beresin.id</h1>
+          <p class="text-secondary small mb-0">Masuk atau daftar sebagai Pelanggan maupun Mitra Jasa di Kota Semarang.</p>
+        </div>
+
+        <div class="br-card p-4">
+          <ul class="nav nav-pills nav-fill br-auth-tabs mb-4" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-semibold" id="tab-login-btn" data-bs-toggle="pill" data-bs-target="#pane-login" type="button" role="tab">
+                Masuk
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="tab-register-btn" data-bs-toggle="pill" data-bs-target="#pane-register" type="button" role="tab">
+                Daftar Akun
+              </button>
+            </li>
+          </ul>
+
+          <div id="auth-alert" class="alert d-none" role="alert"></div>
+
+          <div class="tab-content">
+            <!-- Tab Login -->
+            <div class="tab-pane fade show active" id="pane-login" role="tabpanel">
+              <form id="login-form" novalidate>
+                <div class="mb-3">
+                  <label for="login-email" class="form-label small fw-semibold text-dark">Email</label>
+                  <input type="email" id="login-email" class="form-control" placeholder="nama@email.com" required />
+                </div>
+                <div class="mb-3">
+                  <label for="login-password" class="form-label small fw-semibold text-dark">Kata Sandi</label>
+                  <input type="password" id="login-password" class="form-control" placeholder="Masukkan kata sandi" required />
+                </div>
+                <div class="pt-1">
+                  <button type="submit" id="login-submit-btn" class="btn btn-br-primary w-100 py-2">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Masuk Sekarang
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Tab Register -->
+            <div class="tab-pane fade" id="pane-register" role="tabpanel">
+              <form id="register-form" novalidate>
+                <div class="mb-3">
+                  <label for="reg-nama" class="form-label small fw-semibold text-dark">Nama Lengkap</label>
+                  <input type="text" id="reg-nama" class="form-control" placeholder="Contoh: Budi Santoso" required />
+                </div>
+                <div class="mb-3">
+                  <label for="reg-email" class="form-label small fw-semibold text-dark">Email</label>
+                  <input type="email" id="reg-email" class="form-control" placeholder="budi@email.com" required />
+                </div>
+                <div class="mb-3">
+                  <label for="reg-telepon" class="form-label small fw-semibold text-dark">Nomor Telepon / WhatsApp</label>
+                  <input type="tel" id="reg-telepon" class="form-control br-tabular" placeholder="081234567890" required />
+                </div>
+                <div class="mb-3">
+                  <label for="reg-password" class="form-label small fw-semibold text-dark">Kata Sandi</label>
+                  <input type="password" id="reg-password" class="form-control" placeholder="Minimal 6 karakter" minlength="6" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold text-dark d-block">Daftar Sebagai</label>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <input type="radio" class="btn-check" name="reg-peran" id="peran-pelanggan" value="pelanggan" checked />
+                      <label class="btn btn-br-outline w-100 py-2 small" for="peran-pelanggan">
+                        <i class="bi bi-person me-1"></i>Pelanggan
+                      </label>
+                    </div>
+                    <div class="col-6">
+                      <input type="radio" class="btn-check" name="reg-peran" id="peran-mitra" value="mitra" />
+                      <label class="btn btn-br-outline w-100 py-2 small" for="peran-mitra">
+                        <i class="bi bi-tools me-1"></i>Mitra Jasa
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-1">
+                  <button type="submit" id="register-submit-btn" class="btn btn-br-primary w-100 py-2">
+                    <i class="bi bi-person-plus me-2"></i>Buat Akun
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="br-footer py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+      <div>
+        <strong class="text-dark">Beresin<span class="br-brand-accent">.id</span></strong>
+        <span class="ms-2">Kota Semarang</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="./index.html">Beranda</a>
+        <a href="./layanan/index.html">Katalog Jasa</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./db/component/navbar.js"></script>
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>
